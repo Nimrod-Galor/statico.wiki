@@ -13,10 +13,13 @@
 1. add new object with the name of your model as the key (mymodel: {},)
         in that new object:
 
-        1. 
+        1. add new object with the name of your model as the key (mymodel: {},)
+        in that new object:
+
         2. add "displayName".
             this is the name that will be displayed in admin side bar.
             * you can give any name you wish. usualy the ploral name of the model.
+
         3. add "displayFields". displayFields is an array of objects that controll what field will be displayed in admin "content list" and how.
             "key" the key name of the field as in the model
             "header" the display name of the field * can be anything
@@ -30,9 +33,11 @@
                 * optional
             "sortKey" this is the data key we sort on.
                 * required only for sortRelation
+
         4. add "selectFields". the "selectFields" is the select statement to send prisma and should hold all the fields you wish to interact with.
             * for more details on select fields see: https://www.prisma.io/docs/orm/prisma-client/queries/select-fields#select-specific-fields
             ** these field will not be displayed to users
+
         5. if you get nested fields in your DB results, add "destructur" method to flaten the results. e.g if you have a _count field your result will look like: "_count.viewers".
             you can flatten the result like this: 
             destructur: (item) => ({
@@ -41,6 +46,7 @@
                 _count: undefined
             })
             * optional
+
         6. if you wish to allow user search on your content type add "filters".
             filters are used to limit search to specific model field. and prevent injection attackes.
             "name" the name of the filter. the user send the filter name and not the key!
